@@ -17,12 +17,14 @@
   "permissions": 1,
   "actions": {
     "cpuLoad": {
+      "description": "Reports the current CPU load of the server host.",
       "parameters": [],
       "permissions" : 0,
       "js": "cpuLoad",
       "voidAction": true
     },
 	"ping" : {
+	  "description": "Runs ping -c 100 www.google.com to test network connectivity and streaming output.",
 	  "parameters" : [
          {
 		   "text" : "-c 100 www.google.com"
@@ -32,9 +34,11 @@
       "voidAction": true
 	},
     "compress_to_zip": {
+      "description": "Creates a zip archive containing the specified input files (flattened without directory paths).",
       "parameters": [
         {
           "name": "output_zip",
+          "description": "Output zip archive path (relative to a dataDir).",
           "type": "fileString",
           "required": true
         },
@@ -43,6 +47,7 @@
         },
         {
           "name": "input_file_list",
+          "description": "Input file or directory path(s) to include in the archive.",
           "type": "fileString",
           "required": true
         }
@@ -51,6 +56,7 @@
       "voidAction": true
     },
     "pwd": {
+      "description": "Prints the current working directory of the action execution.",
       "parameters": [
         {
           "text": " "
@@ -59,9 +65,11 @@
       "command": "pwd"
     },
     "set_permissions": {
+      "description": "Recursively grants group read and write permissions (chmod g+rw -R) on a directory.",
       "parameters": [
         {
           "name": "directory",
+          "description": "Directory path to update permissions on.",
           "type": "file",
           "required": true
         },
@@ -73,9 +81,11 @@
       "voidAction": true
     },
     "sleep": {
+      "description": "Pauses for the given duration in seconds (useful for testing streaming and cancellation).",
       "parameters": [
         {
           "name": "time_in_seconds",
+          "description": "Duration to sleep in seconds.",
           "type": "float",
           "defaultValue": "2",
           "required": true
@@ -85,9 +95,11 @@
       "voidAction": true
     },
     "delete_file": {
+      "description": "Deletes a single file using rm.",
       "parameters": [
         {
           "name": "file_name",
+          "description": "Path to the file to delete.",
           "type": "file",
           "required": true
         }
@@ -96,9 +108,11 @@
       "voidAction": true
     },
     "add_subdirectory": {
+      "description": "Creates a directory with mkdir (never cached).",
       "parameters": [
         {
           "name": "subdirectory_name",
+          "description": "Name or relative path of the directory to create.",
           "type": "escapedString",
           "required": true
         }
@@ -108,9 +122,11 @@
       "noCache": true
     },
     "delete_directory": {
+      "description": "Recursively deletes a directory and its contents using rm -rf.",
       "parameters": [
         {
           "name": "directory",
+          "description": "Path to the directory to remove.",
           "type": "file",
           "required": true
         }
@@ -119,14 +135,17 @@
       "voidAction": true
     },
     "move": {
+      "description": "Moves or renames a file or directory using mv.",
       "parameters": [
         {
           "name": "source",
+          "description": "Existing source file or directory path.",
           "type": "file",
           "required": true
         },
         {
           "name": "destination",
+          "description": "Destination file or directory path.",
           "type": "fileString",
           "required": true
         }
@@ -135,19 +154,23 @@
       "voidAction": true
     },
     "copy": {
+      "description": "Copies a file or directory using cp.",
       "parameters": [
         {
           "name": "source",
+          "description": "Source file or directory path.",
           "type": "fileString",
           "required": true
         },
         {
           "name": "destination",
+          "description": "Destination file or directory path.",
           "type": "fileString",
           "required": true
         },
         {
 		  "name" : "recursive",
+		  "description": "Copy directories recursively (-r).",
 		  "type" : "flag",
 		  "prefix" : "-r"
         }
@@ -156,9 +179,11 @@
       "voidAction": true
     },
     "mkdirp": {
+      "description": "Creates a directory and any missing parent directories (pure Node, no shell).",
       "parameters" : [
         {
           "name": "directory",
+          "description": "Directory path to create (relative to a dataDir).",
           "type": "directory",
           "required": true
         }
@@ -166,10 +191,55 @@
       "js": "mkdirp",
       "voidAction": true
     },
+    "search_files": {
+      "description": "Searches text files inside configured dataDirs (literal or regex) and returns dataDir-prefixed hits (pure Node, no shell).",
+      "parameters": [
+        {
+          "name": "query",
+          "description": "Literal substring or regular expression to search for.",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "roots",
+          "description": "List of dataDir names to search (defaults to ['data', 'code']).",
+          "type": "stringArray"
+        },
+        {
+          "name": "glob",
+          "description": "Glob pattern filtering relative file paths (supports **, *, ?).",
+          "type": "string"
+        },
+        {
+          "name": "regex",
+          "description": "Set to 'true' to interpret query as a regular expression.",
+          "type": "string"
+        },
+        {
+          "name": "case_sensitive",
+          "description": "Set to 'true' for case-sensitive matching.",
+          "type": "string"
+        },
+        {
+          "name": "context",
+          "description": "Number of surrounding context lines to include with each hit.",
+          "type": "string"
+        },
+        {
+          "name": "max",
+          "description": "Maximum number of hit entries to return (default 200).",
+          "type": "string"
+        }
+      ],
+      "js": "search_files",
+      "voidAction": true
+    },
     "create_directory": {
+      "description": "Creates a single directory using mkdir.",
       "parameters": [
         {
           "name": "directory",
+          "description": "Directory path to create.",
           "type": "fileString",
           "required": true
         }
@@ -178,14 +248,17 @@
       "voidAction": true
     },
     "write_binary": {
+      "description": "Writes base64-decoded binary data to a file inside output_directory (pure Node, no shell).",
       "parameters": [
         {
           "name": "file_name",
+          "description": "Target file name inside output_directory.",
           "type": "string",
           "required": true
         },
         {
           "name": "base64data",
+          "description": "Base64-encoded file contents.",
           "type": "string",
           "required": true
         }
@@ -194,14 +267,17 @@
       "voidAction": true
     },
     "tail": {
+      "description": "Outputs the end of a file (or follows appended lines when follow is true).",
       "parameters": [
         {
           "name": "follow",
+          "description": "Stream appended lines continuously (-f -n +1).",
           "type": "flag",
           "prefix" : "-f -n +1"
         },
         {
           "name": "file",
+          "description": "Path to the file to read.",
           "type": "file"
         }
       ],
@@ -209,9 +285,11 @@
       "voidAction": true
     },
     "ls": {
+      "description": "Lists entries in a directory as JSON objects with name, size, isDirectory, and mtime (pure Node, no shell).",
       "parameters": [
         {
           "name": "directory",
+          "description": "Directory path to list.",
           "type": "directory",
           "required": true
         }
@@ -221,15 +299,18 @@
       "voidAction": true
     },
     "getRootDir": {
+      "description": "Returns the absolute root directory path of the DESK server.",
       "parameters": [
       ],
       "js": "getRootDir",
       "voidAction": true
     },
     "getRelativePath": {
+      "description": "Translates an absolute path inside a configured dataDir back to its dataDir-relative form.",
       "parameters": [
         {
           "name" : "path",
+          "description": "Path to convert to dataDir-relative notation.",
           "type" : "string",
           "required" : true
         }
@@ -238,9 +319,11 @@
       "voidAction": true
     },
     "exists": {
+      "description": "Checks whether a file or directory exists (pure Node, no shell).",
       "parameters": [
         {
           "name": "path",
+          "description": "File or directory path to check.",
           "type": "file",
           "required": true
         }
@@ -250,14 +333,17 @@
       "voidAction": true
     },
     "write_string": {
+      "description": "Writes UTF-8 text content to a file inside output_directory (pure Node, no shell).",
       "parameters": [
         {
           "name": "file_name",
+          "description": "Target file name inside output_directory.",
           "type": "string",
           "required": true
         },
         {
           "name": "data",
+          "description": "UTF-8 string content to write.",
           "type": "string",
           "required": true
         }
@@ -266,14 +352,17 @@
       "voidAction": true
     },
     "unzip_file": {
+      "description": "Extracts a zip archive into the destination directory using unzip.",
       "parameters": [
         {
           "name": "input_file",
+          "description": "Path to the zip archive to extract.",
           "type": "file",
           "required": true
         },
         {
           "name": "destination",
+          "description": "Destination directory for extracted files (-d).",
           "type": "fileString",
           "prefix": "-d ",
           "required": true
